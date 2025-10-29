@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Minecraft - Diego</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="https://static.cdnlogo.com/logos/m/41/minecraft.svg" alt="Minecraft Logo" class="logo">
+    </header>
+
+<main class="main">
+  <h1 class="name">DIEGO</h1>
+  <p class="subtitle">¡Cumple 6 años!</p>
+
+  <div id="invitacion-dinamica" class="invite-text"></div>
+
+  <div class="info-card">
+    <div class="info-item">
+      <span class="label">📅 Fecha</span>
+      <span class="value">9 Noviembre</span>
+    </div>
+    <div class="info-item">
+      <span class="label">📍 Lugar</span>
+      <span class="value">Salón "La Piñata"<br>Rincón de las Plazas</span>
+    </div>
+    <div class="info-item">
+      <span class="label">⏰ Hora</span>
+      <span class="value">4:00 - 8:00 pm</span>
+    </div>
+  </div>
+
+  <p class="footer-text">¡No faltes, será una aventura épica!</p>
+</main>
+
+<script>
+  // Obtener parámetros GET de la URL
+  const params = new URLSearchParams(window.location.search);
+  const adultos = parseInt(params.get('adultos')) || 0;
+  const ninos = parseInt(params.get('ninos')) || 0;
+
+  // Construir el mensaje
+  let mensaje = '';
+  if (adultos > 0 && ninos > 0) {
+    mensaje = `🎉 Invitación para ${adultos} ${adultos === 1 ? 'adulto' : 'adultos'} y ${ninos} ${ninos === 1 ? 'niño' : 'niños'}`;
+  } else if (adultos > 0) {
+    mensaje = `🎉 Invitación para ${adultos} ${adultos === 1 ? 'adulto' : 'adultos'}`;
+  } else if (ninos > 0) {
+    mensaje = `🎉 Invitación para ${ninos} ${ninos === 1 ? 'niño' : 'niños'}`;
+  } else {
+    mensaje = `🎉 Invitación personal`;
+  }
+
+  // Insertar el mensaje en el DOM
+  document.getElementById('invitacion-dinamica').textContent = mensaje;
+</script>
+
+    <footer class="footer">
+      <img src="https://static.cdnlogo.com/logos/m/41/minecraft.svg" alt="Minecraft Characters" class="footer-img">
+    </footer>
+  </div>
+</body>
+</html>
