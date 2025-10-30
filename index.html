@@ -35,6 +35,13 @@
     </div>
   </div>
 
+  <button class="whatsapp-btn" onclick="confirmarAsistencia()">
+    <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.03 22l5.25-1.38c1.45.79 3.08 1.21 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91s-4.45-9.91-9.91-9.91zM17.53 14.3c-.27-.14-1.59-.78-1.84-.88-.25-.09-.43-.14-.62.14-.19.27-.7.88-.86 1.06-.15.18-.3.19-.56.07-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.75-.14-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49s-.62-1.49-.84-2.04c-.23-.55-.46-.48-.62-.49-.16-.01-.34-.01-.53-.01-.19 0-.5.07-.76.35-.27.27-1.02.99-1.02 2.42s1.04 2.81 1.19 3c.15.19 2.06 3.15 5 4.41.7.3 1.25.48 1.68.62.71.22 1.36.19 1.87.11.57-.09 1.59-.65 1.81-1.28.22-.63.22-1.17.15-1.28-.07-.11-.25-.18-.52-.32z"/>
+    </svg>
+    Confirmar Asistencia
+  </button>
+
   <p class="footer-text">¡No faltes, será una aventura épica!</p>
 </main>
 
@@ -58,6 +65,28 @@
 
   // Insertar el mensaje en el DOM
   document.getElementById('invitacion-dinamica').textContent = mensaje;
+
+  function confirmarAsistencia() {
+    const params = new URLSearchParams(window.location.search);
+    const adultos = parseInt(params.get('adultos')) || 0;
+    const ninos = parseInt(params.get('ninos')) || 0;
+    
+    let mensaje = '¡Hola! Quiero confirmar mi asistencia al cumple de Diego 🎉\n\n';
+    
+    if (adultos > 0 && ninos > 0) {
+      mensaje += `Asistiré con ${adultos} adulto(s) y ${ninos} niño(s)`;
+    } else if (adultos > 0) {
+      mensaje += `Asistiré con ${adultos} adulto(s)`;
+    } else if (ninos > 0) {
+      mensaje += `Asistiré con ${ninos} niño(s)`;
+    } else {
+      mensaje += 'Confirmo mi asistencia';
+    }
+    
+    const telefono = '5216692168661'; // Reemplaza con el número real
+    const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  }
 </script>
 
     <footer class="footer">
